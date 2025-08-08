@@ -1,0 +1,18 @@
+<script>
+(function(){
+  if (!("WebSocket" in window)) return;
+  const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
+  const ws = new WebSocket(protocol + '://' + window.location.host + '/ws/notifications/');
+  ws.onmessage = (event) => {
+    try { const data = JSON.parse(event.data); showToast(data.title || 'Notification', data.message || ''); } catch(e) {}
+  };
+  function showToast(title, body){
+    const container = document.createElement('div');
+    container.className = 'toast align-items-center text-bg-primary border-0 position-fixed bottom-0 end-0 m-3';
+    container.setAttribute('role','alert');
+    container.innerHTML = '<div class="d-flex"><div class="toast-body"><strong>'+title+':</strong> '+body+'</div><button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button></div>';
+    document.body.appendChild(container);
+    new bootstrap.Toast(container, { delay: 5000 }).show();
+  }
+})();
+</script>

@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord Client{% endblock %}
+{% block content %}
+<h1>Bienvenue, {{ user.username }}</h1>
+<p>Total dépensé: <strong>{{ total_spent }} €</strong></p>
+<a href="{% url 'client:list_restaurants' %}" class="btn btn-primary">Voir les restaurants</a>
+<h3 class="mt-4">Dernières commandes</h3>
+<table class="table">
+  <thead><tr><th>ID</th><th>Plat</th><th>Restaurant</th><th>Quantité</th><th>Prix</th><th>Statut</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr><td>{{ o.id }}</td><td>{{ o.plat.nom }}</td><td>{{ o.restaurant.nom_restaurant }}</td><td>{{ o.quantite }}</td><td>{{ o.prix_total }}</td><td>{{ o.get_statut_display }}</td></tr>
+  {% empty %}
+    <tr><td colspan="6">Aucune commande.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Menu - {{ restaurant.nom_restaurant }}{% endblock %}
+{% block content %}
+<h1>{{ restaurant.nom_restaurant }}</h1>
+<div class="row">
+  {% for p in plats %}
+  <div class="col-md-4">
+    <div class="card mb-3">
+      {% if p.image %}<img src="{{ p.image.url }}" class="card-img-top" alt="{{ p.nom }}">{% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ p.nom }}</h5>
+        <p class="card-text">{{ p.description|truncatewords:20 }}</p>
+        <p class="card-text fw-bold">{{ p.prix }} €</p>
+        <a class="btn btn-success" href="{% url 'client:create_order' p.id %}">Commander</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>Aucun plat</p>
+  {% endfor %}
+</div>
+{% endblock %}

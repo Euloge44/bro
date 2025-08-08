@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Mes commandes{% endblock %}
+{% block content %}
+<h1>Mes commandes</h1>
+<table class="table">
+  <thead><tr><th>ID</th><th>Plat</th><th>Restaurant</th><th>Quantité</th><th>Prix</th><th>Statut</th><th>Date</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr><td>{{ o.id }}</td><td>{{ o.plat.nom }}</td><td>{{ o.restaurant.nom_restaurant }}</td><td>{{ o.quantite }}</td><td>{{ o.prix_total }}</td><td>{{ o.get_statut_display }}</td><td>{{ o.date_commande }}</td></tr>
+  {% empty %}
+    <tr><td colspan="7">Aucune commande</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
