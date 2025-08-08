@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Admin - Tableau de bord{% endblock %}
+{% block content %}
+<h1>Tableau de bord Admin</h1>
+<div class="row">
+  <div class="col-md-4">
+    <div class="card mb-3"><div class="card-body"><h5>Commandes totales</h5><p class="display-6">{{ total_orders }}</p></div></div>
+  </div>
+  <div class="col-md-4">
+    <div class="card mb-3"><div class="card-body"><h5>Revenu total (livré)</h5><p class="display-6">{{ revenue }} €</p></div></div>
+  </div>
+</div>
+<h3>Top Restaurants</h3>
+<ul>
+  {% for r in top_restaurants %}
+  <li>{{ r.nom_restaurant }} - {{ r.revenue|default:0 }} €</li>
+  {% empty %}
+  <li>Aucun</li>
+  {% endfor %}
+</ul>
+<h3>Top Livreurs</h3>
+<ul>
+  {% for l in top_livreurs %}
+  <li>{{ l.user.username }} - {{ l.livrees|default:0 }} livraisons</li>
+  {% empty %}
+  <li>Aucun</li>
+  {% endfor %}
+</ul>
+{% endblock %}

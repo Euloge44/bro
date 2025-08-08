@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Client - {% block client_title %}{% endblock %}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    {% block client_content %}{% endblock %}
+  </div>
+</div>
+{% endblock %}

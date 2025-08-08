@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Livreur - Tableau de bord{% endblock %}
+{% block content %}
+<h1>Mes livraisons</h1>
+<a href="{% url 'livreur:available_orders' %}" class="btn btn-primary">Voir les commandes disponibles</a>
+<table class="table mt-3">
+  <thead><tr><th>ID</th><th>Client</th><th>Restaurant</th><th>Plat</th><th>Statut</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr>
+      <td>{{ o.id }}</td>
+      <td>{{ o.client.user.username }}</td>
+      <td>{{ o.restaurant.nom_restaurant }}</td>
+      <td>{{ o.plat.nom }}</td>
+      <td>{{ o.get_statut_display }}</td>
+      <td>
+        {% if o.statut != 'livree' %}
+        <a href="{% url 'livreur:confirm_delivery' o.id %}" class="btn btn-success btn-sm">Confirmer livraison</a>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">Aucune livraison</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

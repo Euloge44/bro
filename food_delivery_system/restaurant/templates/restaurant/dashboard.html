@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Restaurant - Tableau de bord{% endblock %}
+{% block content %}
+<h1>Tableau de bord Restaurant</h1>
+<p>Chiffre d'affaire (livré): <strong>{{ revenue }} €</strong></p>
+<canvas id="salesChart" height="120"></canvas>
+<a href="{% url 'restaurant:menu_manage' %}" class="btn btn-secondary mt-3">Gérer le menu</a>
+<h3 class="mt-4">Dernières commandes</h3>
+<table class="table">
+  <thead><tr><th>ID</th><th>Client</th><th>Plat</th><th>Qté</th><th>Prix</th><th>Statut</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr><td>{{ o.id }}</td><td>{{ o.client.user.username }}</td><td>{{ o.plat.nom }}</td><td>{{ o.quantite }}</td><td>{{ o.prix_total }}</td><td>{{ o.get_statut_display }}</td></tr>
+  {% empty %}
+    <tr><td colspan="6">Aucune commande</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const ctx = document.getElementById('salesChart');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],
+    datasets: [{ label: 'Ventes (€)', data: [12,19,3,5,2,3,7] }]
+  },
+});
+</script>
+{% endblock %}

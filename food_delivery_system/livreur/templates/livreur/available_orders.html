@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Commandes disponibles{% endblock %}
+{% block content %}
+<h1>Commandes disponibles</h1>
+<table class="table">
+  <thead><tr><th>ID</th><th>Client</th><th>Restaurant</th><th>Plat</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for o in orders %}
+    <tr>
+      <td>{{ o.id }}</td>
+      <td>{{ o.client.user.username }}</td>
+      <td>{{ o.restaurant.nom_restaurant }}</td>
+      <td>{{ o.plat.nom }}</td>
+      <td><a href="{% url 'livreur:accept_order' o.id %}" class="btn btn-primary btn-sm">Accepter</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">Aucune commande</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

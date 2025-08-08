@@ -1,0 +1,52 @@
+[
+  {
+    "model": "users.customuser",
+    "pk": 1,
+    "fields": {"password": "pbkdf2_sha256$600000$demo$8QxXW2b2Xv4jS2XGQ8o1AAH8fmB5sY3m50cGRv0Y5GQ=", "last_login": null, "is_superuser": false, "username": "client1", "first_name": "", "last_name": "", "email": "client1@example.com", "is_staff": false, "is_active": true, "date_joined": "2025-01-01T00:00:00Z", "role": "client", "photo_profil": null, "coordonnees": ""}
+  },
+  {
+    "model": "users.customuser",
+    "pk": 2,
+    "fields": {"password": "pbkdf2_sha256$600000$demo$8QxXW2b2Xv4jS2XGQ8o1AAH8fmB5sY3m50cGRv0Y5GQ=", "last_login": null, "is_superuser": false, "username": "resto1", "first_name": "", "last_name": "", "email": "resto1@example.com", "is_staff": false, "is_active": true, "date_joined": "2025-01-01T00:00:00Z", "role": "restaurant", "photo_profil": null, "coordonnees": ""}
+  },
+  {
+    "model": "users.customuser",
+    "pk": 3,
+    "fields": {"password": "pbkdf2_sha256$600000$demo$8QxXW2b2Xv4jS2XGQ8o1AAH8fmB5sY3m50cGRv0Y5GQ=", "last_login": null, "is_superuser": false, "username": "livreur1", "first_name": "", "last_name": "", "email": "livreur1@example.com", "is_staff": false, "is_active": true, "date_joined": "2025-01-01T00:00:00Z", "role": "livreur", "photo_profil": null, "coordonnees": ""}
+  },
+  {
+    "model": "users.customuser",
+    "pk": 4,
+    "fields": {"password": "pbkdf2_sha256$600000$demo$8QxXW2b2Xv4jS2XGQ8o1AAH8fmB5sY3m50cGRv0Y5GQ=", "last_login": null, "is_superuser": true, "username": "admin", "first_name": "", "last_name": "", "email": "admin@example.com", "is_staff": true, "is_active": true, "date_joined": "2025-01-01T00:00:00Z", "role": "admin", "photo_profil": null, "coordonnees": ""}
+  },
+  {
+    "model": "restaurant.restaurantprofile",
+    "pk": 1,
+    "fields": {"user": 2, "nom_restaurant": "Chez BonApp", "banniere": null, "adresse": "1 Rue de Paris", "description": "Cuisine locale"}
+  },
+  {
+    "model": "restaurant.plat",
+    "pk": 1,
+    "fields": {"restaurant": 1, "nom": "Pizza Margherita", "description": "", "prix": "8.50", "image": null, "disponible": true}
+  },
+  {
+    "model": "restaurant.plat",
+    "pk": 2,
+    "fields": {"restaurant": 1, "nom": "Salade César", "description": "", "prix": "6.00", "image": null, "disponible": true}
+  },
+  {
+    "model": "client.clientprofile",
+    "pk": 1,
+    "fields": {"user": 1, "adresse_livraison": "10 Avenue Centrale", "telephone": "+228000000"}
+  },
+  {
+    "model": "livreur.livreurprofile",
+    "pk": 1,
+    "fields": {"user": 3, "moyen_transport": "Moto", "disponible": true}
+  },
+  {
+    "model": "client.commande",
+    "pk": 1,
+    "fields": {"client": 1, "restaurant": 1, "plat": 1, "quantite": 2, "personnalisation": "", "prix_total": "17.00", "statut": "en_attente", "date_commande": "2025-01-02T00:00:00Z", "livreur": null}
+  }
+]
